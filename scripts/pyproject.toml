@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novel-template-scripts"
+version = "0.1.0"
+description = "Utilities for managing a novel writing project"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "pandas>=3.1.1"
+]
+
+[tool.setuptools]
+py-modules = ["list_ids", "list_scenes", "new_novel", "new_scene"]

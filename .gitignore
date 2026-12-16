@@ -1,0 +1,9 @@
+# Markdown editors
+.obsidian
+
+# Python
+__pycache__
+**/*.egg-info
+
+# Repo temp files
+**/scratchpad.md
