@@ -63,11 +63,11 @@ open:
 
 #  Create a new novel
 new-novel:
-	@python scripts/new_novel.py
+	@python3 scripts/new_novel.py "$(book)"
 
 # Creat a new scene
 new-scene:
-	@python scripts/new-scene.py "$(book)"
+	@python3 scripts/new_scene.py "$(book)"
 
 # ---- WORLDBUILDING ----
 

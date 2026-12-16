@@ -5,7 +5,7 @@ from pathlib import Path
 
 def create_novel_home(novel_id, books_dir):
     novel_dir = books_dir / novel_id
-    novel_dir.mkdir()
+    novel_dir.mkdir(exist_ok=True)
     print(f"Created directory: {novel_dir}")
     return novel_dir
 
@@ -69,6 +69,7 @@ def main():
         print(f"Error: Directory '{books_dir}' does not exist.")
         sys.exit(1)
 
+    print(f"Novel directory: {books_dir / novel_id}")
     # Create the novel directory
     novel_dir = create_novel_home(novel_id, books_dir)
 
