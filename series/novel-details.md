@@ -4,7 +4,7 @@ A high-level view of the *Erulan* trilogy, exploring the divine pantheon and the
 
 ---
 
-## 🪶 **Book 1: *The Dragon's Egg***
+## 🪶 **Book 1: *The Last Dragon***
 
 Erulan learns that the dragons are not extinct, as it was believed, and that the tyrant who rules the word is attempting to use them for his own ends. Forced to flee to protect the last free dragon in the world, he must navigate the treacherous terrain surrounding the tyrant's stronghold to find out what the tyrant is doing to the last spawn of the dragons--and to rescue the elven spy who saved his dracling's life.
 
