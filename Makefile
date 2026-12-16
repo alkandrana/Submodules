@@ -7,7 +7,7 @@
 # ---- CONFIGURATION ----
 
 MANUSCRIPT = novels/manuscript/
-SCENES     = novels/logs/scene-log.csv
+SCENES     = books/$(book)/notes/plotter.csv
 CHAR 			 = characters.csv
 LOG        = logs/writing-log.csv
 
@@ -31,33 +31,36 @@ help:
 
 # Pretty table view of the scenes
 list-scenes:
-	@column -s, -t < $(SCENES)
+	@column -s, -t < books/$(book)/notes/plotter.csv
+
+scenelist:
+	@cd scripts && source .venv/bin/activate && cd ../ && python3 scripts/list_scenes.py
 
 update-scenes:
-	@python scripts/list_scenes.py
+	@python3 scripts/list_scenes.py
 
 # Lookup scene name by ID
 scene-name:
-	@awk -F, -v id="$(id)" 'NR>1 && $$1==id { print $$2; exit }' $(SCENES)
+	@awk -F, -v id="$(id)" 'NR>1 && $$1==id { print $$2; exit }' books/$(book)/notes/plotter.csv
 
 # Lookup scene wordcount
 scene-wc:
-	@awk -F, -v id="$(id)" 'NR>1 && $$1==id { print $$4; exit }' $(SCENES)
+	@awk -F, -v id="$(id)" 'NR>1 && $$1==id { print $$4; exit }' books/$(book)/notes/plotter.csv
 
 # Total of all scene wordcounts
 wc-scenes:
-	@awk -F, 'NR>1 { total += $$4 } END { print total }' $(SCENES)
+	@awk -F, 'NR>1 { total += $$4 } END { print total }' books/$(book)/notes/plotter.csv
 
 # List all scene IDs
 scene-ids:
-	@python scripts/list_ids.py "$(book)"
+	@python3 scripts/list_ids.py "$(book)"
 
 
 # ---- MANUSCRIPT UTILITIES ----
 
 # Open manuscript files for editing
 open:
-	@nvim "$(MANUSCRIPT)" >/dev/null 2>&1 &
+	@nvim books/$(book) >/dev/null 2>&1 &
 
 # ---- CREATION UTILITIES ----
 

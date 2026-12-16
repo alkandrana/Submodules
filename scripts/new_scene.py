@@ -14,17 +14,21 @@ def get_scene_details():
     )
     header["scene_name"] = input("Enter scene name (e.g., The Beginning): ")
     header["scene_order"] = input(
-        "Enter scene number (where in the story the scene falls; optional): "
+        "Enter scene number (where in the story the scene falls; or enter to skip): "
     )
     header["word_count"] = input("Enter word count (default = 0): ")
+    if not header["word_count"]:
+        header["word_count"] = 0
     header["status"] = input(
-        "Enter status (e.g., pending, writing, finished, aborted): "
+        "Enter status (e.g., pending, writing, finished, aborted; default = pending): "
     )
-    header["protagonist"] = input("Enter POV character for this scene (optional): ")
+    if not header["status"]:
+        header["status"] = "pending"
+    header["protagonist"] = input("Enter POV character for this scene (or enter to skip): ")
     header["chapter_title"] = input(
         "Enter chapter title for this scene (or enter to skip): "
     )
-    header["created"] = datetime.now().astimezone().isoformat()
+    header["created"] = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S%z")
     return header
 
 

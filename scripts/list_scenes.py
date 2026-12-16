@@ -58,7 +58,7 @@ def save_scene_data_to_csv(
     if not metadata:
         print("No metadata found.")
         return
-    output_file = book_dir / "notes" / "scenes.csv"
+    output_file = book_dir / "notes" / "plotter.csv"
     if output_file.exists():
         overwrite = input(
             "CSV file already exists. Update now? This will overwrite all existing data: "
