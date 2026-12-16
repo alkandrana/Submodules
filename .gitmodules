@@ -1,3 +1,6 @@
 [submodule "books/SAC"]
 	path = books/SAC
 	url = https://github.com/alkandrana/SAC.git
+[submodule "books/WBN"]
+	path = books/WBN
+	url = https://github.com/alkandrana/WBN.git
